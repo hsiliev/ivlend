@@ -22,7 +22,8 @@ body {
 	right: 0.5rem;
 	width: 3rem;
 	height: 3rem;
-	z-index: 100; /* below the nanogallery2 viewer, which has its own close button */
+	/* above the theme header (10002) on phones; the viewer (10003) comes later in the page, so it stays on top */
+	z-index: 10003;
 	border-radius: 50%;
 	border: 0;
 	background-color: rgba(0, 0, 0, 0.55);
@@ -38,4 +39,12 @@ body {
 	background-color: rgba(0, 0, 0, 0.85);
 	outline: 3px solid #fff;
 	outline-offset: 2px;
+}
+
+/* on phones the theme puts the header at the top; its "Галерия" link would sit under the cross
+   and leads to the same place, so hide it there */
+@media (max-width: 736px) {
+	#header nav {
+		display: none;
+	}
 }

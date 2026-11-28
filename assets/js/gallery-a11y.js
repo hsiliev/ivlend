@@ -4,19 +4,39 @@
 (function () {
 	var ACTIONS = {
 		close: 'Затвори', next: 'Следваща снимка', previous: 'Предишна снимка',
-		fullscreen: 'Цял екран', rotateLeft: 'Завърти наляво', rotateRight: 'Завърти надясно',
+		fullscreen: 'Цял екран', minimize: 'Излез от цял екран',
+		rotateLeft: 'Завърти наляво', rotateRight: 'Завърти надясно',
 		playPause: 'Слайдшоу', info: 'Информация', download: 'Изтегляне', share: 'Споделяне'
 	};
+	var ACTIONS_LC = {};
+	Object.keys(ACTIONS).forEach(function (k) { ACTIONS_LC[k.toLowerCase()] = ACTIONS[k]; });
 	var BUTTONS = '.nGY2GThumbnail, .nGY2NavFilterUnselected, .nGY2NavFilterSelected, ' +
 		'.nGY2NavFilterSelectAll, [data-ngy2action]';
 	var opener = null;
 
 	function label(el) {
 		var action = el.getAttribute('data-ngy2action');
-		if (action) return ACTIONS[action] || action;
+		if (action) return ACTIONS_LC[action.toLowerCase()] || action;
 		if (el.classList.contains('nGY2NavFilterSelectAll')) return 'Покажи всички';
 		var img = el.querySelector('img');
 		return (img && img.getAttribute('alt')) || el.textContent.trim() || null;
+	}
+
+	// The photo in the viewer has an empty alt. Reuse the label of the matching thumbnail.
+	function describeViewerImages(viewer) {
+		viewer.querySelectorAll('img').forEach(function (img) {
+			if ((img.getAttribute('alt') || '').trim()) return;
+			var m = /gallery\/([^/]+)\/originals\/(\d+)\.jpg/.exec(img.src);
+			if (!m) return;
+			var thumbs = document.querySelectorAll('.nGY2GThumbnail .nGY2TnImg');
+			for (var i = 0; i < thumbs.length; i++) {
+				if ((thumbs[i].style.backgroundImage || '').indexOf('/' + m[1] + '/thumbs/' + m[2] + '.webp') !== -1) {
+					var name = thumbs[i].closest('.nGY2GThumbnail').getAttribute('aria-label');
+					if (name) img.setAttribute('alt', name);
+					return;
+				}
+			}
+		});
 	}
 
 	function enhance() {
@@ -34,7 +54,11 @@
 			viewer.setAttribute('role', 'dialog');
 			viewer.setAttribute('aria-modal', 'true');
 			viewer.setAttribute('aria-label', 'Галерия');
+			// move focus into the dialog so screen readers announce it (arrows and Esc still work)
+			viewer.setAttribute('tabindex', '-1');
+			viewer.focus({ preventScroll: true });
 		}
+		if (viewer) describeViewerImages(viewer);
 		if (!viewer && opener) { // viewer closed: give focus back
 			var o = opener; opener = null;
 			if (document.body.contains(o)) o.focus();

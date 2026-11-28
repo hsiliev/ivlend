@@ -1,0 +1,16 @@
+/* Layout glue between the Multiverse header/theme and nanogallery2 */
+body {
+	background: #242629;
+}
+
+#gallery-main {
+	/* leave room for the fixed bottom header */
+	padding: 0 0 7em;
+}
+
+/* visible keyboard focus */
+#gallery [data-a11y]:not(.nGY2GThumbnail):focus-visible,
+.nGY2Viewer [data-a11y]:focus-visible {
+	outline: 3px solid #fff;
+	outline-offset: 2px;
+}

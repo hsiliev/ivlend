@@ -33,8 +33,10 @@ Legend: `[x]` done, `[ ]` open.
 - [x] Footer year.
 - [x] Gallery thumbnails: `loading="lazy"`, `width`/`height`, meaningful `alt` (via generator).
 - [x] Thumbnails are WebP (`images/create-thumbs.sh`, run by the generator).
-- [x] Image weight: `originals/` (untouched JPG) -> `fulls/` (WebP, max 2000 px) -> `thumbs/` (WebP, 400 px), built by
-      `images/create-fulls.sh` / `create-thumbs.sh` via the generator. Served images: 139 MB -> ~21 MB (fulls + thumbs; originals are kept in the repo but not served).
+- [x] Thumbnails are WebP (400 px, built by `images/create-thumbs.sh` via the generator); the lightbox shows the
+      untouched `originals/` JPGs (about 1 MB each).
+- [ ] Image weight: the lightbox loads full 3120x4160 JPGs. A resized lightbox variant (WebP ~85-92, max 2000 px)
+      would cut that a lot; `git history` has an earlier `create-fulls.sh` for it.
 - [ ] Dependencies: jQuery + 5 plugins and the full Font Awesome (all webfonts). Only ~12 icons are used;
       subset the font (e.g. `pyftsubset`) or switch to inline SVG.
 - [x] Gallery keyboard support and ARIA (`assets/js/gallery-a11y.js`): thumbnails, filters and viewer controls are focusable

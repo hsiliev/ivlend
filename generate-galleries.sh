@@ -1,16 +1,15 @@
 #!/bin/bash
 # Generates the gallery-*.html pages (nanogallery2) and sitemap.xml from galleries.conf.
-# Originals (images/gallery/<dir>/originals/*.jpg) are the source: missing WebP fulls and
-# thumbnails are created via images/create-fulls.sh and images/create-thumbs.sh.
+# Originals (images/gallery/<dir>/originals/*.jpg) are shown in the lightbox; missing WebP
+# thumbnails are created via images/create-thumbs.sh.
 # Optional captions: images/gallery/<dir>/captions.txt, lines "NNN|Title|Description".
 set -euo pipefail
 cd "$(dirname "$0")"
 
 SITE=https://ivlend.net
 
-# fulls + thumbs for every image directory (also those used only by index.html)
+# thumbnails for every image directory (also those used only by index.html)
 dirs=(); for d in images/gallery/*/; do dirs+=("$(basename "$d")"); done
-images/create-fulls.sh "${dirs[@]}"
 images/create-thumbs.sh "${dirs[@]}"
 esc() { sed -e 's/&/\&amp;/g' -e 's/</\&lt;/g' -e 's/>/\&gt;/g' -e 's/"/\&quot;/g'; }
 
@@ -73,7 +72,7 @@ while IFS='|' read -r page heading description sources; do
 
     n=0
     for orig in "$base"/originals/*.jpg; do
-      num=$(basename "$orig" .jpg) full=$base/fulls/$num.webp n=$((n + 1)) count=$((count + 1))
+      num=$(basename "$orig" .jpg) full=$orig n=$((n + 1)) count=$((count + 1))
       title=${cap_title[$num]:-}
       if [[ -n $title ]]; then has_captions=true; else title="$heading${tag:+ ($tag)} – снимка $n"; fi
       attrs="data-ngthumb=\"$base/thumbs/$num.webp\" data-ngthumbimgwidth=\"${dim_w[$num]}\" data-ngthumbimgheight=\"${dim_h[$num]}\""
@@ -98,6 +97,7 @@ while IFS='|' read -r page heading description sources; do
 </head>
 <body>
 <div id="wrapper">
+	<a href="index.html#furniture" class="gallery-close" aria-label="Затвори галерията" title="Затвори (Esc)"></a>
 	<header id="header">
 		<h1><strong>$(esc <<<"$heading")</strong></h1>
 		<nav>
@@ -121,6 +121,7 @@ $items		</div>
 <script src="assets/js/jquery.min.js"></script>
 <script src="assets/js/jquery.nanogallery2.min.js"></script>
 <script src="assets/js/gallery-a11y.js"></script>
+<script src="assets/js/gallery-close.js"></script>
 </body>
 </html>
 EOF

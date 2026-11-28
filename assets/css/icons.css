@@ -1,0 +1,32 @@
+/*!
+ * Icons used on this site: a subset of the Font Awesome Free 5.15.4 solid font
+ * (https://fontawesome.com). License: https://fontawesome.com/license/free
+ * Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License.
+ *
+ * To add an icon: take its code from the Font Awesome Free 5 solid set, add it to the font with
+ *   pyftsubset fa-solid-900.ttf --unicodes=U+XXXX,... --flavor=woff2 --output-file=assets/webfonts/fa-solid-subset.woff2
+ * (keep every code listed below) and add a rule here.
+ */
+@font-face {
+	font-family: "Font Awesome 5 Free";
+	font-style: normal;
+	font-weight: 900;
+	font-display: block;
+	src: url(../webfonts/fa-solid-subset.woff2) format("woff2");
+}
+
+.fa-address-book::before { content: "\f2b9"; }
+.fa-bed::before { content: "\f236"; }
+.fa-child::before { content: "\f1ae"; }
+.fa-comments::before { content: "\f086"; }
+.fa-hammer::before { content: "\f6e3"; }
+.fa-handshake::before { content: "\f2b5"; }
+.fa-layer-group::before { content: "\f5fd"; }
+.fa-map::before { content: "\f279"; }
+.fa-paint-roller::before { content: "\f5aa"; }
+.fa-pen::before { content: "\f304"; }
+.fa-phone::before { content: "\f095"; }
+.fa-photo-video::before { content: "\f87c"; }
+.fa-redo::before { content: "\f01e"; }
+.fa-shapes::before { content: "\f61f"; }
+.fa-sink::before { content: "\e06d"; }

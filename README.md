@@ -11,6 +11,12 @@ python3 -m http.server
 ```
 
 ## Adding images
-1. Rename full size images to fit the XXX.jpg schema in `images/fulls`
-2. Copy full size images in images/fulls
-3. Run the `images/create-thumbs.sh images` script to generate thubmnails
+Layout per gallery: `images/gallery/<dir>/originals/NNN.jpg` (untouched source, shown in the lightbox) ->
+`thumbs/NNN.webp` (height 400).
+
+1. Copy the original JPGs to `images/gallery/<dir>/originals/` named `001.jpg`, `002.jpg`, ...
+   (`images/rename-sequential-numbers.sh` can help)
+2. Register new galleries in `galleries.conf`; optionally add captions in
+   `images/gallery/<dir>/captions.txt` (`NNN|Title|Description` per line)
+3. Run `./generate-galleries.sh`: it creates the missing `thumbs`, regenerates the
+   `gallery-*.html` pages and `sitemap.xml` (do not edit the generated pages by hand)

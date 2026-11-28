@@ -1,11 +1,20 @@
 #!/bin/bash
+# Creates WebP thumbnails (height 400) for images/gallery/<dir>/originals/*.jpg
+# in images/gallery/<dir>/thumbs/NNN.webp. Existing, up-to-date thumbnails are kept.
+#
+# Usage: images/create-thumbs.sh <dir> [<dir>...]
 
-set -e
+set -euo pipefail
+cd "$(dirname "$0")/gallery"
 
-mkdir -p gallery/"$1"/thumbs
-
-for path in gallery/"$1"/fulls/*; do
-  file=$(basename "${path}")
-  echo "Processing image $file ..."
-  convert -thumbnail x400 "$path" gallery/"$1/thumbs/$file"
+for dir in "$@"; do
+  mkdir -p "$dir/thumbs"
+  for path in "$dir"/originals/*.jpg; do
+    file=$(basename "$path" .jpg)
+    thumb="$dir/thumbs/$file.webp"
+    if [[ ! -f "$thumb" || "$path" -nt "$thumb" ]]; then
+      echo "Creating thumbnail $thumb ..."
+      convert "$path" -auto-orient -thumbnail x400 -quality 80 "$thumb"
+    fi
+  done
 done

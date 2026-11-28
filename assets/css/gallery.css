@@ -1,0 +1,50 @@
+/* Layout glue between the Multiverse header/theme and nanogallery2 */
+body {
+	background: #242629;
+}
+
+#gallery-main {
+	/* leave room for the fixed bottom header */
+	padding: 0 0 7em;
+}
+
+/* visible keyboard focus */
+#gallery [data-a11y]:not(.nGY2GThumbnail):focus-visible,
+.nGY2Viewer [data-a11y]:focus-visible {
+	outline: 3px solid #fff;
+	outline-offset: 2px;
+}
+
+/* close button (cross) in the top-right corner; Esc does the same, see gallery-close.js */
+.gallery-close {
+	position: fixed;
+	top: 0.5rem;
+	right: 0.5rem;
+	width: 3rem;
+	height: 3rem;
+	/* above the theme header (10002) on phones; the viewer (10003) comes later in the page, so it stays on top */
+	z-index: 10003;
+	border-radius: 50%;
+	border: 0;
+	background-color: rgba(0, 0, 0, 0.55);
+	background-repeat: no-repeat;
+	background-position: center;
+	background-size: 1.5rem;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M5 5l14 14M19 5L5 19'/%3E%3C/svg%3E");
+	transition: background-color 0.2s ease;
+}
+
+.gallery-close:hover,
+.gallery-close:focus-visible {
+	background-color: rgba(0, 0, 0, 0.85);
+	outline: 3px solid #fff;
+	outline-offset: 2px;
+}
+
+/* on phones the theme puts the header at the top; its "Галерия" link would sit under the cross
+   and leads to the same place, so hide it there */
+@media (max-width: 736px) {
+	#header nav {
+		display: none;
+	}
+}
